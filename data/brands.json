@@ -1,0 +1,86 @@
+{
+  "brands": [
+    {
+      "id": "1",
+      "name": "La Roche-Posay",
+      "slug": "la-roche-posay",
+      "logo": "",
+      "description": "Thương hiệu dược mỹ phẩm hàng đầu từ Pháp",
+      "isActive": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "name": "CeraVe",
+      "slug": "cerave",
+      "logo": "",
+      "description": "Phục hồi hàng rào bảo vệ da",
+      "isActive": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "name": "The Ordinary",
+      "slug": "the-ordinary",
+      "logo": "",
+      "description": "Mỹ phẩm công thức minh bạch",
+      "isActive": true,
+      "order": 3
+    },
+    {
+      "id": "4",
+      "name": "Bioderma",
+      "slug": "bioderma",
+      "logo": "",
+      "description": "Giải pháp sinh học cho da",
+      "isActive": true,
+      "order": 4
+    },
+    {
+      "id": "5",
+      "name": "Vichy",
+      "slug": "vichy",
+      "logo": "",
+      "description": "Nước khoáng núi lửa Vichy",
+      "isActive": true,
+      "order": 5
+    },
+    {
+      "id": "6",
+      "name": "Innisfree",
+      "slug": "innisfree",
+      "logo": "",
+      "description": "Thiên nhiên Hàn Quốc",
+      "isActive": true,
+      "order": 6
+    },
+    {
+      "id": "7",
+      "name": "L'Oreal",
+      "slug": "loreal",
+      "logo": "",
+      "description": "Vì bạn xứng đáng",
+      "isActive": true,
+      "order": 7
+    },
+    {
+      "id": "8",
+      "name": "Paula's Choice",
+      "slug": "paulas-choice",
+      "logo": "",
+      "description": "Thành phần từ nghiên cứu khoa học",
+      "isActive": true,
+      "order": 8
+    },
+    {
+      "name": "B.O.T",
+      "slug": "b.o.t",
+      "logo": "/uploads/brands/1768501646770-r6psg1.png",
+      "description": "",
+      "isActive": true,
+      "order": 10,
+      "id": "brand-1768501650171"
+    }
+  ],
+  "updatedAt": "2026-01-15T18:27:59.096Z"
+}

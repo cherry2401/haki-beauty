@@ -1,0 +1,79 @@
+{
+  "blocks": [
+    {
+      "id": "block-1",
+      "type": "HERO_BANNER",
+      "props": {
+        "slides": [
+          {
+            "id": "slide-1",
+            "title": "Bộ Sưu Tập Mùa Đông",
+            "subtitle": "Dưỡng ẩm chuyên sâu",
+            "description": "Khám phá các sản phẩm dưỡng ẩm cao cấp, bảo vệ làn da bạn trong thời tiết khô hanh",
+            "tag": "Mới",
+            "image": "",
+            "heroImage": "",
+            "bgColor": "from-[#E8DFD6] via-[#F5F0EB] to-[#FDF9F6]",
+            "ctaText": "Khám phá ngay",
+            "ctaLink": "/bo-suu-tap/mua-dong",
+            "secondaryCtaText": "Xem tất cả",
+            "secondaryCtaLink": "/cham-soc-da",
+            "textColor": "dark"
+          },
+          {
+            "id": "slide-2",
+            "title": "Flash Sale Cuối Tuần",
+            "subtitle": "Giảm đến 50%",
+            "description": "Ưu đãi có giới hạn! Nhanh tay sở hữu các sản phẩm yêu thích với giá cực sốc",
+            "tag": "Hot",
+            "image": "",
+            "heroImage": "",
+            "bgColor": "from-[#FFE5E5] via-[#FFF0F0] to-[#FFF8F8]",
+            "ctaText": "Mua ngay",
+            "ctaLink": "/flash-sale",
+            "secondaryCtaText": "",
+            "secondaryCtaLink": "",
+            "textColor": "dark"
+          },
+          {
+            "id": "slide-3",
+            "title": "Skincare Routine",
+            "subtitle": "Quy trình hoàn hảo",
+            "description": "Tìm hiểu quy trình skincare phù hợp với loại da của bạn từ các chuyên gia",
+            "tag": "Trending",
+            "image": "",
+            "heroImage": "",
+            "bgColor": "from-[#D4E5D9] via-[#E8F0EA] to-[#F5FAF7]",
+            "ctaText": "Bắt đầu",
+            "ctaLink": "/skincare-routine",
+            "secondaryCtaText": "Tư vấn miễn phí",
+            "secondaryCtaLink": "/tu-van",
+            "textColor": "dark"
+          }
+        ],
+        "autoplay": true,
+        "autoPlayInterval": 5000
+      }
+    },
+    {
+      "id": "block-2",
+      "type": "FLASH_SALE",
+      "props": {
+        "title": "Flash Sale 🔥",
+        "endTime": "2026-01-14T10:29:07.040Z",
+        "productIds": []
+      }
+    },
+    {
+      "id": "block-3",
+      "type": "PRODUCT_LIST",
+      "props": {
+        "title": "Sản phẩm nổi bật",
+        "layout": "slider",
+        "limit": 8,
+        "productIds": []
+      }
+    }
+  ],
+  "updatedAt": "2026-01-13T15:12:00.000Z"
+}

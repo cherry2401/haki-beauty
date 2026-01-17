@@ -1,26 +1,164 @@
+/* Google Fonts Import - MUST be at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @import "tailwindcss";
 
+/* ================================
+   DESIGN SYSTEM - Cosmetic E-commerce
+   Philosophy: Minimalist, Luxury, Soft
+   ================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ===== COLOR PALETTE ===== */
+  /* Primary Colors */
+  --color-sage: #355E3B;
+  --color-sage-light: #4A7C52;
+  --color-sage-dark: #2A4A2F;
+
+  --color-rose: #BE123C;
+  --color-rose-light: #E11D48;
+  --color-rose-dark: #9F1239;
+
+  /* Neutral Colors - Never pure black/white */
+  --color-off-white: #FAFAF9;
+  --color-soft-gray: #F3F4F6;
+  --color-warm-gray: #E7E5E4;
+  --color-stone: #78716C;
+  --color-charcoal: #292524;
+
+  /* Semantic Colors */
+  --background: var(--color-off-white);
+  --foreground: var(--color-charcoal);
+  --muted: var(--color-soft-gray);
+  --border: var(--color-warm-gray);
+
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Shadows - Soft and diffused */
+  --shadow-soft: 0 8px 30px rgb(0 0 0 / 0.04);
+  --shadow-medium: 0 10px 40px rgb(0 0 0 / 0.08);
+  --shadow-elevated: 0 20px 60px rgb(0 0 0 / 0.12);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ===== BASE STYLES ===== */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings use serif font for elegance */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* ===== CUSTOM UTILITIES ===== */
+
+/* Pill button style */
+.btn-pill {
+  border-radius: 9999px;
+  padding: 0.625rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-pill:active {
+  transform: scale(0.95);
+}
+
+/* Card style with soft shadows */
+.card-soft {
+  border-radius: 1rem;
+  background: white;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Mega menu backdrop */
+.mega-menu-backdrop {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-sage-light);
+  color: white;
+}
+
+/* Font family utility classes */
+.font-serif {
+  font-family: var(--font-heading);
+}
+
+.font-sans {
+  font-family: var(--font-body);
+}
+
+/* Hide scrollbar for horizontal scroll carousels */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== ANIMATIONS ===== */
+
+/* Float animation for hero images */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Subtle pulse for badges */
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
 }

@@ -1,0 +1,169 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ================================
+// ORDER MANAGEMENT
+// ================================
+// USER MANAGEMENT
+// ================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String?
+  phone         String?
+  role          String    @default("USER")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  orders        Order[]
+  wishlist      Wishlist[]
+  addresses     Address[]
+}
+
+model Address {
+  id              String   @id @default(cuid())
+  userId          String
+  fullName        String
+  phone           String
+  
+  province        String // Lưu Tên tỉnh/thành (VD: Hà Nội)
+  district        String // Lưu Tên quận/huyện
+  ward            String // Lưu Tên phường/xã
+  specificAddress String // Số nhà, đường...
+  
+  isDefault       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId])
+}
+
+// ================================
+
+model Order {
+  id          String      @id @default(cuid())
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  code        String      @unique // Mã đơn hàng (VD: #HB-2024xxxx)
+  
+  userId      String?
+  user        User?       @relation(fields: [userId], references: [id])
+  
+  // Thông tin khách hàng
+  fullName    String
+  phone       String
+  email       String?
+  address     String      // Địa chỉ cụ thể
+  ward        String      // Phường/Xã
+  district    String      // Quận/Huyện
+  province    String      // Tỉnh/Thành
+  note        String?     // Ghi chú
+  
+  // Thông tin thanh toán
+  subtotal      Int       // Tạm tính
+  shippingFee   Int       // Phí ship
+  discount      Int       @default(0) // Giảm giá
+  total         Int       // Tổng cộng
+  discountCode  String?   // Mã giảm giá đã áp dụng
+  paymentMethod String    // "cod", "bank", "momo", "vnpay"
+  
+  // Trạng thái
+  status      String      @default("PENDING") 
+  // PENDING, CONFIRMED, PROCESSING, SHIPPED, COMPLETED, CANCELLED
+
+  items       OrderItem[]
+}
+
+
+
+// ================================
+// PRODUCT MANAGEMENT
+// ================================
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  image       String?   // URL ảnh đại diện
+  description String?
+  createdAt   DateTime  @default(now())
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  image       String?   // Logo thương hiệu
+  createdAt   DateTime  @default(now())
+}
+
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  sku         String?
+  brand       String?
+  category    String?  
+  
+  price       Int      // Giá bán hiện tại
+  originalPrice Int?   // Giá gốc (giá gạch ngang)
+  stock       Int      @default(0)
+  
+  description String?  // HTML content
+  
+  // Dữ liệu JSON cho đặc thù mỹ phẩm
+  images      String   // Lưu chuỗi JSON stringified của mảng URL ảnh (SQLite limitation for string arrays)
+  ingredients String?  // Lưu chuỗi JSON hoặc text
+  usageSteps  String?  // Lưu chuỗi JSON của mảng object steps
+  usageNote   String?
+  
+  status      String   @default("ACTIVE") // ACTIVE, DRAFT, ARCHIVED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems  OrderItem[]
+  wishlist    Wishlist[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  // Thông tin sản phẩm
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id]) // Relation to Product
+  variantId String?
+  name      String
+  brand     String?
+  price     Int
+  quantity  Int
+  image     String?
+}

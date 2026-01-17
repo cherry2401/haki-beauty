@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "id": "1",
+      "name": "Chăm sóc da",
+      "slug": "cham-soc-da",
+      "image": "",
+      "icon": "🧴",
+      "description": "Sản phẩm chăm sóc da mặt",
+      "isActive": true,
+      "order": 1
+    },
+    {
+      "id": "2",
+      "name": "Trang điểm",
+      "slug": "trang-diem",
+      "image": "",
+      "icon": "💄",
+      "description": "Son môi, phấn, mascara...",
+      "isActive": true,
+      "order": 2
+    },
+    {
+      "id": "3",
+      "name": "Chăm sóc tóc",
+      "slug": "cham-soc-toc",
+      "image": "",
+      "icon": "💇‍♀️",
+      "description": "Dầu gội, dầu xả, serum tóc",
+      "isActive": true,
+      "order": 3
+    },
+    {
+      "id": "4",
+      "name": "Nước hoa",
+      "slug": "nuoc-hoa",
+      "image": "",
+      "icon": "🌸",
+      "description": "Nước hoa nam nữ",
+      "isActive": true,
+      "order": 4
+    },
+    {
+      "id": "5",
+      "name": "Chống nắng",
+      "slug": "chong-nang",
+      "image": "",
+      "icon": "☀️",
+      "description": "Kem chống nắng, xịt chống nắng",
+      "isActive": true,
+      "order": 5
+    },
+    {
+      "id": "6",
+      "name": "Chăm sóc cơ thể",
+      "slug": "cham-soc-co-the",
+      "image": "",
+      "icon": "🛁",
+      "description": "Sữa tắm, dưỡng thể",
+      "isActive": true,
+      "order": 6
+    },
+    {
+      "name": "Thực phẩm bổ sung",
+      "slug": "thực-phẩm-bổ-sung",
+      "icon": "🍃",
+      "image": "",
+      "description": "",
+      "isActive": true,
+      "order": 7,
+      "id": "cat-1768483171403"
+    }
+  ],
+  "updatedAt": "2026-01-15T13:19:31.403Z"
+}

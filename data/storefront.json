@@ -1,0 +1,79 @@
+{
+  "blocks": [
+    {
+      "id": "hero-1",
+      "type": "HERO_BANNER",
+      "props": {
+        "slides": [
+          {
+            "id": "slide-1768316512605",
+            "title": "Bộ Sưu Tập Mùa Đông",
+            "subtitle": "Dưỡng ẩm chuyên sâu",
+            "description": "Khám phá các sản phẩm dưỡng ẩm cao cấp, bảo vệ làn da bạn trong thời tiết khô hanh",
+            "tag": "Mới",
+            "image": "",
+            "heroImage": "/uploads/slides/1768316557208-erx92g.png",
+            "bgColor": "from-[#E8DFD6] via-[#F5F0EB] to-[#FDF9F6]",
+            "ctaText": "Khám phá ngay",
+            "ctaLink": "/bo-suu-tap/mua-dong",
+            "textColor": "dark"
+          },
+          {
+            "id": "slide-1768316660341",
+            "title": "Skincare Routine",
+            "subtitle": "Quy trình hoàn hảo",
+            "description": "Tìm hiểu quy trình skincare phù hợp với loại da của bạn từ các chuyên gia",
+            "tag": "Trending",
+            "image": "",
+            "heroImage": "",
+            "bgColor": "from-[#E8DFD6] via-[#F5F0EB] to-[#FDF9F6]",
+            "ctaText": "Bắt đầu",
+            "ctaLink": "/skincare-routine",
+            "textColor": "dark",
+            "secondaryCtaText": "Tư vấn miễn phí",
+            "secondaryCtaLink": "/tu-van"
+          }
+        ]
+      }
+    },
+    {
+      "id": "features-1",
+      "type": "SERVICE_FEATURES",
+      "props": {}
+    },
+    {
+      "id": "featured-products-1",
+      "type": "FEATURED_PRODUCTS",
+      "props": {
+        "title": "Nổi bật nhất",
+        "subtitle": "Sản phẩm",
+        "viewAllLink": "/san-pham"
+      }
+    },
+    {
+      "id": "brands-1",
+      "type": "BRAND_CAROUSEL",
+      "props": {}
+    },
+    {
+      "id": "promo-1",
+      "type": "PROMO_BANNER",
+      "props": {}
+    },
+    {
+      "id": "promotional-1",
+      "type": "PROMOTIONAL_PRODUCTS",
+      "props": {}
+    },
+    {
+      "id": "categories-1",
+      "type": "CATEGORY_GRID",
+      "props": {
+        "title": "Khám phá theo nhu cầu",
+        "subtitle": "Danh mục",
+        "columns": 4
+      }
+    }
+  ],
+  "updatedAt": "2026-01-13T18:38:05.151Z"
+}
